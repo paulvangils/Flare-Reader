@@ -76,6 +76,14 @@ internal fun EntryProviderScope<NavKey>.profileEntryBuilder(
                     )
                 )
             },
+            onSharedAccountClick = { sharedKey ->
+                navigate(
+                    Route.Profile.User(
+                        userKey = sharedKey,
+                        accountType = args.accountType,
+                    )
+                )
+            },
         )
     }
     entry<Route.Profile.User> { args ->
@@ -142,6 +150,14 @@ internal fun EntryProviderScope<NavKey>.profileEntryBuilder(
                     )
                 )
             },
+            onSharedAccountClick = { sharedKey ->
+                navigate(
+                    Route.Profile.User(
+                        userKey = sharedKey,
+                        accountType = args.accountType,
+                    )
+                )
+            },
         )
     }
     
@@ -201,6 +217,14 @@ internal fun EntryProviderScope<NavKey>.profileEntryBuilder(
                     Route.Profile.Insight(
                         accountType = args.accountType,
                         userKey = it,
+                    )
+                )
+            },
+            onSharedAccountClick = { sharedKey ->
+                navigate(
+                    Route.Profile.User(
+                        userKey = sharedKey,
+                        accountType = args.accountType,
                     )
                 )
             },

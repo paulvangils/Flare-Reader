@@ -135,6 +135,7 @@ internal fun ProfileWithUserNameAndHostDeeplinkRoute(
     onFollowListClick: (userKey: MicroBlogKey) -> Unit,
     onFansListClick: (userKey: MicroBlogKey) -> Unit,
     onProfileInsightClick: (userKey: MicroBlogKey) -> Unit,
+    onSharedAccountClick: (MicroBlogKey) -> Unit = {},
     onBack: () -> Unit = {},
     showBackButton: Boolean = true,
     onMediaClick: (statusKey: MicroBlogKey, index: Int, preview: String?) -> Unit,
@@ -158,6 +159,7 @@ internal fun ProfileWithUserNameAndHostDeeplinkRoute(
                 onFollowListClick = onFollowListClick,
                 onFansListClick = onFansListClick,
                 onProfileInsightClick = onProfileInsightClick,
+                onSharedAccountClick = onSharedAccountClick,
                 userKey = it.key,
                 onBack = onBack,
                 showBackButton = showBackButton,
@@ -250,6 +252,7 @@ internal fun ProfileScreen(
     onFollowListClick: (userKey: MicroBlogKey) -> Unit,
     onFansListClick: (userKey: MicroBlogKey) -> Unit,
     onProfileInsightClick: (userKey: MicroBlogKey) -> Unit,
+    onSharedAccountClick: (MicroBlogKey) -> Unit = {},
     userKey: MicroBlogKey? = null,
     onBack: () -> Unit = {},
     showBackButton: Boolean = true,
@@ -433,6 +436,13 @@ internal fun ProfileScreen(
                             isBigScreen = true,
                             onFollowListClick = onFollowListClick,
                             onFansListClick = onFansListClick,
+                        )
+                    }
+                    if (!isBlockedProfile && userKey != null) {
+                        ProfileSharedConnections(
+                            accountType = accountType,
+                            targetUser = userKey,
+                            onUserClick = onSharedAccountClick,
                         )
                     }
                 }
@@ -639,6 +649,13 @@ internal fun ProfileScreen(
                                         onFollowListClick = onFollowListClick,
                                         onFansListClick = onFansListClick,
                                     )
+                                    if (!isBlockedProfile && userKey != null) {
+                                        ProfileSharedConnections(
+                                            accountType = accountType,
+                                            targetUser = userKey,
+                                            onUserClick = onSharedAccountClick,
+                                        )
+                                    }
                                 }
                             },
                             content = {
