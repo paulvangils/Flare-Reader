@@ -49,7 +49,8 @@ internal fun ProfileSharedConnections(
         }.invoke()
     }
 
-    if (result is UiState.Success && !(result as UiState.Success).data.supported) return
+    val visibleState = result
+    if (visibleState is UiState.Success && !visibleState.data.supported) return
 
     AdaptiveCard(
         modifier = Modifier
